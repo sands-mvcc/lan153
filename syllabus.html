@@ -1,680 +1,989 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LAN-153 IT Security Essentials Syllabus</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAN-153 Syllabus | IT Security Essentials (Security+) | Spring 2027</title>
+<style>
+  :root {
+    --bg:#f4f6f9; --surface:#ffffff; --surface2:#f0f4ff; --border:#d1d9e6;
+    --text:#1a1e2e; --text-muted:#5a6480;
+    --accent:#e8340f; --accent2:#c02200; --accent-light:#fff0ed;
+    --header-bg:#1a1e2e; --header-text:#ffffff;
+    --shadow:0 2px 8px rgba(0,0,0,0.10); --shadow-hover:0 8px 24px rgba(0,0,0,0.15);
+    --tag-threat:#c0392b; --tag-arch:#1565c0; --tag-ops:#276221; --tag-gov:#6a1b9a;
+    --tag-gen:#e65100; --tag-exam:#00695c; --tag-lab:#0277bd; --tag-act:#2e7d32;
+    --tag-threat-bg:#fdecea; --tag-arch-bg:#e3f0fd; --tag-ops-bg:#e8f5e9; --tag-gov-bg:#f3e5f5;
+    --tag-gen-bg:#fff3e0; --tag-exam-bg:#e0f2f1; --tag-lab-bg:#e1f0fa; --tag-act-bg:#e8f5e9;
+    --ok:#2e7d32; --warn:#e65100;
+  }
+  [data-theme="dark"] {
+    --bg:#0f1117; --surface:#1c1f2e; --surface2:#252840; --border:#2e3352;
+    --text:#e8ecf4; --text-muted:#8a92b2;
+    --accent:#ff5533; --accent2:#ff7755; --accent-light:#2a1510;
+    --header-bg:#0a0c14; --header-text:#e8ecf4;
+    --shadow:0 2px 8px rgba(0,0,0,0.40); --shadow-hover:0 8px 24px rgba(0,0,0,0.55);
+    --tag-threat:#ef9a9a; --tag-arch:#90caf9; --tag-ops:#a5d6a7; --tag-gov:#ce93d8;
+    --tag-gen:#ffcc80; --tag-exam:#80cbc4; --tag-lab:#4fc3f7; --tag-act:#81c784;
+    --tag-threat-bg:#2a1010; --tag-arch-bg:#0d1f35; --tag-ops-bg:#0d2010; --tag-gov-bg:#1f0d2a;
+    --tag-gen-bg:#2a1a00; --tag-exam-bg:#0d2520; --tag-lab-bg:#0a1f30; --tag-act-bg:#0d2010;
+    --ok:#81c784; --warn:#ffcc80;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:140px; }
+  body { font-family:'Segoe UI', system-ui, sans-serif; background:var(--bg); color:var(--text);
+         min-height:100vh; transition:background .3s, color .3s; line-height:1.5; }
+  a { color:var(--accent); }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:4px; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: white;
-            color: black;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+  /* HEADER */
+  header { background:var(--header-bg); color:var(--header-text); position:sticky; top:0; z-index:100;
+           box-shadow:0 2px 12px rgba(0,0,0,.3); }
+  .header-inner { max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center;
+                  justify-content:space-between; gap:16px; }
+  .header-brand { display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+  .brand-icon { width:44px; height:44px; background:var(--accent); border-radius:10px; display:flex;
+                align-items:center; justify-content:center; font-size:22px; font-weight:900; color:#fff;
+                letter-spacing:-1px; flex-shrink:0; }
+  .brand-text h1 { font-size:1.1rem; font-weight:700; line-height:1.2; }
+  .brand-text p { font-size:.78rem; opacity:.7; margin-top:2px; }
+  .header-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+  .hbtn { background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); color:var(--header-text);
+          cursor:pointer; padding:7px 14px; border-radius:20px; font-size:.82rem; font-weight:600;
+          text-decoration:none; font-family:inherit; transition:background .2s; white-space:nowrap; }
+  .hbtn:hover { background:rgba(255,255,255,.24); }
 
-        .header {
-            background: linear-gradient(135deg, #2d5016, #4a7c23);
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        }
+  /* SECTION NAV */
+  .secnav { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:72px; z-index:90; }
+  .secnav-inner { max-width:1200px; margin:0 auto; padding:0 16px; display:flex; gap:4px; overflow-x:auto;
+                  scrollbar-width:thin; }
+  .secnav a { flex-shrink:0; padding:12px 12px; font-size:.8rem; font-weight:600; color:var(--text-muted);
+              text-decoration:none; border-bottom:3px solid transparent; transition:color .2s, border-color .2s; }
+  .secnav a:hover { color:var(--text); }
+  .secnav a.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .read-progress { position:absolute; left:0; bottom:-1px; height:3px; background:linear-gradient(90deg,var(--accent),#ff9a00);
+                   width:0; transition:width .1s linear; }
 
-        .header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-        }
+  /* HERO */
+  .hero { background:linear-gradient(135deg,#1a1e2e 0%,#2d3258 60%,#e8340f33 100%); color:#fff; padding:44px 24px 40px; }
+  .hero-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; align-items:center; }
+  .eyebrow { display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+             background:var(--accent); padding:4px 12px; border-radius:20px; margin-bottom:14px; }
+  .hero h2 { font-size:2.1rem; font-weight:800; line-height:1.15; margin-bottom:10px; }
+  .hero .sub { opacity:.8; font-size:1rem; max-width:620px; margin-bottom:20px; }
+  .fact-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .fact { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.18); border-radius:12px; padding:10px 14px; min-width:110px; }
+  .fact b { display:block; font-size:1.2rem; font-weight:800; }
+  .fact span { font-size:.72rem; opacity:.75; text-transform:uppercase; letter-spacing:.06em; }
+  .countdown-card { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.2); border-radius:18px; padding:22px; backdrop-filter:blur(4px); }
+  .countdown-card h3 { font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; opacity:.8; margin-bottom:6px; }
+  .cd-status { font-size:1.25rem; font-weight:800; margin-bottom:14px; }
+  .cd-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  .cd-box { background:rgba(0,0,0,.25); border-radius:10px; padding:10px 6px; text-align:center; }
+  .cd-box b { display:block; font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; }
+  .cd-box span { font-size:.68rem; opacity:.75; text-transform:uppercase; letter-spacing:.06em; }
+  .term-bar { height:10px; background:rgba(255,255,255,.15); border-radius:5px; overflow:hidden; position:relative; }
+  .term-fill { height:100%; background:linear-gradient(90deg,var(--accent),#ff9a00); width:0; transition:width 1s ease; }
+  .term-labels { display:flex; justify-content:space-between; font-size:.7rem; opacity:.75; margin-top:6px; }
 
-        .header p {
-            font-size: 1.2rem;
-            opacity: 0.9;
-        }
+  /* MAIN */
+  main { max-width:1200px; margin:0 auto; padding:32px 24px 48px; }
+  section { margin-bottom:48px; }
+  .section-label { font-size:1.15rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--text);
+                   margin-bottom:18px; padding-bottom:10px; border-bottom:2px solid var(--border);
+                   display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .section-label small { font-size:.75rem; font-weight:600; letter-spacing:.04em; text-transform:none; color:var(--text-muted); }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); padding:22px 24px; }
+  .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
 
-        .navigation {
-            background-color: #1a4513;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
+  /* INSTRUCTOR */
+  .instructor { display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+  .inst-head { display:flex; gap:16px; align-items:center; margin-bottom:16px; }
+  .avatar { width:64px; height:64px; border-radius:50%; background:linear-gradient(135deg,var(--accent),#ff9a00);
+            display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:800; color:#fff; flex-shrink:0; }
+  .inst-head h3 { font-size:1.2rem; }
+  .inst-head p { font-size:.85rem; color:var(--text-muted); }
+  .contact-list { list-style:none; display:grid; gap:10px; }
+  .contact-list li { display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--surface2); border-radius:10px; font-size:.88rem; }
+  .contact-list .ic { width:32px; height:32px; border-radius:8px; background:var(--accent-light); color:var(--accent); display:flex;
+                      align-items:center; justify-content:center; flex-shrink:0; font-size:1rem; }
+  .contact-list .lbl { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); display:block; }
+  .mini-btn { margin-left:auto; background:var(--surface); border:1px solid var(--border); color:var(--text); border-radius:8px;
+              padding:5px 10px; font-size:.75rem; font-weight:600; cursor:pointer; font-family:inherit; text-decoration:none; white-space:nowrap; }
+  .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+  .hours-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:6px; }
+  .hour-card { border:1px solid var(--border); border-radius:12px; padding:14px 10px; text-align:center; background:var(--surface2); transition:transform .2s, border-color .2s; }
+  .hour-card.today { border:2px solid var(--accent); background:var(--accent-light); }
+  .hour-card .day { font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); }
+  .hour-card .time { font-size:1.1rem; font-weight:800; margin:4px 0; }
+  .mode { display:inline-block; font-size:.66rem; font-weight:700; padding:2px 8px; border-radius:10px; text-transform:uppercase; letter-spacing:.05em; }
+  .mode.campus { background:var(--tag-arch-bg); color:var(--tag-arch); }
+  .mode.online { background:var(--tag-act-bg); color:var(--tag-act); }
+  .hours-note { font-size:.78rem; color:var(--text-muted); margin-top:12px; }
+  .section-meta { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:16px; }
+  .meta { background:var(--surface2); border-radius:10px; padding:10px 12px; }
+  .meta span { display:block; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); }
+  .meta b { font-size:.92rem; }
 
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1rem;
-        }
+  /* COURSE INFO */
+  .desc { font-size:.95rem; color:var(--text); }
+  .desc + .desc { margin-top:10px; }
+  .chip-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .chip { font-size:.75rem; font-weight:700; padding:5px 12px; border-radius:20px; background:var(--accent-light); color:var(--accent); border:1px solid transparent; }
+  .chip.neutral { background:var(--surface2); color:var(--text-muted); border-color:var(--border); }
+  .hours-visual { display:flex; flex-direction:column; gap:14px; }
+  .hv-row { display:flex; align-items:center; gap:12px; }
+  .hv-label { width:120px; font-size:.82rem; font-weight:600; color:var(--text-muted); }
+  .hv-track { flex:1; display:flex; gap:4px; }
+  .hv-block { flex:1; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:.72rem; font-weight:700; color:#fff; }
+  .hv-block.empty { background:var(--surface2); border:1px dashed var(--border); }
+  .big-credit { display:flex; align-items:center; gap:14px; padding:14px; background:var(--surface2); border-radius:12px; margin-top:4px; }
+  .big-credit b { font-size:2.4rem; font-weight:900; color:var(--accent); line-height:1; }
 
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
+  /* CONCEPTS */
+  .concepts { display:grid; gap:12px; }
+  .concept { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; border-left:6px solid var(--c); }
+  .concept-btn { width:100%; display:flex; align-items:center; gap:16px; padding:16px 20px; background:none; border:none; cursor:pointer;
+                 text-align:left; font-family:inherit; color:var(--text); }
+  .concept-btn:hover { background:var(--surface2); }
+  .c-letter { width:42px; height:42px; border-radius:10px; background:var(--cbg); color:var(--c); font-weight:900; font-size:1.2rem;
+              display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .c-title { flex:1; }
+  .c-title b { font-size:1rem; display:block; }
+  .c-title span { font-size:.78rem; color:var(--text-muted); }
+  .chev { transition:transform .25s; color:var(--text-muted); font-size:1.1rem; }
+  .concept-btn[aria-expanded="true"] .chev { transform:rotate(180deg); }
+  .concept-body { padding:0 20px 18px 78px; }
+  .concept-body ol { padding-left:18px; display:grid; gap:6px; }
+  .concept-body li { font-size:.88rem; color:var(--text-muted); }
+  .concept-body li.case { color:var(--text); font-weight:600; }
+  .case-tag { font-size:.64rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; background:var(--cbg); color:var(--c);
+              padding:2px 7px; border-radius:8px; margin-left:6px; vertical-align:middle; }
+  .concept-link { margin-top:12px; font-size:.8rem; }
+  .concept-link button { background:none; border:none; color:var(--accent); font-weight:700; cursor:pointer; font-family:inherit; font-size:.8rem; padding:0; text-decoration:underline; }
+  .expand-all { background:var(--accent-light); color:var(--accent); border:1px solid var(--accent); border-radius:20px; padding:5px 12px;
+                font-size:.75rem; font-weight:700; cursor:pointer; font-family:inherit; letter-spacing:.03em; text-transform:none; }
+  .expand-all:hover { background:var(--accent); color:#fff; }
 
-        .dropdown-button {
-            background-color: #2d5016;
-            color: white;
-            padding: 12px 24px;
-            font-size: 16px;
-            border: none;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-        }
+  /* OUTCOMES */
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px; }
+  .search { flex:1; min-width:220px; padding:10px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface);
+            color:var(--text); font-size:.9rem; font-family:inherit; }
+  .filter { font-size:.76rem; font-weight:700; padding:7px 12px; border-radius:20px; border:1px solid var(--border); background:var(--surface);
+            color:var(--text-muted); cursor:pointer; font-family:inherit; transition:all .2s; }
+  .filter[aria-pressed="true"] { background:var(--fc, var(--accent)); color:#fff; border-color:var(--fc, var(--accent)); }
+  [data-theme="dark"] .filter[aria-pressed="true"] { color:#0f1117; }
+  .progress-wrap { display:flex; align-items:center; gap:12px; margin-bottom:16px; font-size:.82rem; color:var(--text-muted); }
+  .pbar { flex:1; height:8px; background:var(--surface2); border:1px solid var(--border); border-radius:4px; overflow:hidden; }
+  .pfill { height:100%; background:var(--ok); width:0; transition:width .4s; }
+  .outcome-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .outcome { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:1px solid var(--border); border-radius:12px;
+             padding:12px 14px; cursor:pointer; transition:border-color .2s, background .2s, transform .15s; }
+  .outcome:hover { border-color:var(--oc); transform:translateY(-1px); }
+  .outcome input { position:absolute; opacity:0; pointer-events:none; }
+  .o-num { flex-shrink:0; min-width:30px; height:30px; border-radius:15px; background:var(--obg); color:var(--oc); font-size:.75rem; font-weight:800;
+           display:flex; align-items:center; justify-content:center; transition:all .2s; }
+  .o-text { font-size:.86rem; color:var(--text); padding-top:4px; flex:1; }
+  .o-tag { font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:var(--oc); display:block; margin-top:4px; }
+  .outcome.done { background:var(--surface2); }
+  .outcome.done .o-num { background:var(--ok); color:#fff; }
+  [data-theme="dark"] .outcome.done .o-num { color:#0f1117; }
+  .outcome.done .o-text { color:var(--text-muted); }
+  .outcome:focus-within { outline:3px solid var(--accent); outline-offset:2px; }
+  .empty-msg { grid-column:1/-1; text-align:center; color:var(--text-muted); padding:24px; font-size:.9rem; }
+  mark { background:#ffe08a; color:#1a1e2e; border-radius:3px; padding:0 2px; }
 
-        .dropdown-button:hover {
-            background-color: #4a7c23;
-        }
+  /* SCHEDULE */
+  .timeline { display:grid; grid-template-columns:repeat(8,1fr); gap:8px; margin-bottom:18px; }
+  .wk { position:relative; border:1px solid var(--border); background:var(--surface); border-radius:12px; padding:12px 8px 10px; cursor:pointer;
+        text-align:center; font-family:inherit; color:var(--text); transition:transform .2s, box-shadow .2s, border-color .2s; border-top:5px solid var(--wc); }
+  .wk:hover { transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+  .wk[aria-selected="true"] { border-color:var(--wc); box-shadow:0 0 0 2px var(--wc); background:var(--wbg); }
+  .wk .n { font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); }
+  .wk .d { font-size:.95rem; font-weight:800; color:var(--wc); margin:2px 0; }
+  .wk .l { font-size:.7rem; color:var(--text-muted); }
+  .wk .now { position:absolute; top:-12px; left:50%; transform:translateX(-50%); background:var(--accent); color:#fff; font-size:.6rem;
+             font-weight:800; padding:2px 8px; border-radius:10px; letter-spacing:.06em; text-transform:uppercase; }
+  .wk .tick { position:absolute; top:6px; right:6px; font-size:.75rem; color:var(--ok); }
+  .week-detail { border-left:6px solid var(--wc); }
+  .wd-head { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:flex-start; margin-bottom:14px; }
+  .wd-head h3 { font-size:1.25rem; }
+  .wd-head p { font-size:.85rem; color:var(--text-muted); }
+  .weight-pill { font-size:.78rem; font-weight:800; padding:6px 12px; border-radius:20px; background:var(--wbg); color:var(--wc); white-space:nowrap; }
+  .lesson-links { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .lesson-link { display:flex; align-items:center; gap:12px; padding:14px; border:1px solid var(--border); border-radius:12px; text-decoration:none;
+                 color:var(--text); background:var(--surface2); transition:transform .2s, border-color .2s; }
+  .lesson-link:hover { transform:translateX(4px); border-color:var(--wc); }
+  .lesson-link .ln { width:40px; height:40px; border-radius:10px; background:var(--wc); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  [data-theme="dark"] .lesson-link .ln { color:#0f1117; }
+  .lesson-link b { font-size:.9rem; display:block; }
+  .lesson-link span { font-size:.74rem; color:var(--text-muted); }
+  .wd-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+  .check-label { display:flex; align-items:center; gap:8px; font-size:.86rem; font-weight:600; cursor:pointer; }
+  .check-label input { width:18px; height:18px; accent-color:var(--ok); }
+  .nav-btns { display:flex; gap:8px; }
+  .key-dates { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px; }
+  .kd { display:flex; gap:12px; align-items:center; padding:14px; border-radius:12px; background:var(--surface); border:1px solid var(--border); box-shadow:var(--shadow); }
+  .kd .cal { width:52px; border-radius:8px; overflow:hidden; text-align:center; border:1px solid var(--border); flex-shrink:0; }
+  .kd .cal i { display:block; font-style:normal; background:var(--accent); color:#fff; font-size:.62rem; font-weight:800; letter-spacing:.08em; padding:2px 0; }
+  .kd .cal b { display:block; font-size:1.3rem; padding:2px 0; background:var(--surface); }
+  .kd strong { display:block; font-size:.9rem; }
+  .kd span { font-size:.76rem; color:var(--text-muted); }
 
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: white;
-            min-width: 300px;
-            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-            border-radius: 5px;
-            z-index: 1;
-            border: 2px solid #2d5016;
-        }
+  /* GRADING */
+  .donut-wrap { display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  .donut { width:200px; height:200px; flex-shrink:0; position:relative; }
+  .donut svg { transform:rotate(-90deg); width:100%; height:100%; }
+  .donut circle.seg { fill:none; stroke-width:26; cursor:pointer; transition:stroke-width .2s, opacity .2s; }
+  .donut circle.seg.dim { opacity:.3; }
+  .donut circle.seg.hot { stroke-width:32; }
+  .donut-center { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none; }
+  .donut-center b { font-size:1.9rem; font-weight:900; line-height:1; }
+  .donut-center span { font-size:.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:.06em; max-width:110px; }
+  .legend { list-style:none; display:grid; gap:6px; flex:1; min-width:200px; }
+  .legend button { width:100%; display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:8px; border:1px solid transparent;
+                   background:none; color:var(--text); font-family:inherit; font-size:.88rem; cursor:pointer; text-align:left; }
+  .legend button:hover, .legend button.hot { background:var(--surface2); border-color:var(--border); }
+  .legend .sw { width:14px; height:14px; border-radius:4px; flex-shrink:0; }
+  .legend .pct { margin-left:auto; font-weight:800; }
+  .scale { display:flex; height:46px; border-radius:10px; overflow:hidden; margin-top:6px; }
+  .scale div { display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:.95rem; transition:filter .2s; }
+  .scale div small { font-size:.62rem; font-weight:600; opacity:.9; }
+  .scale div.on { filter:brightness(1.15); box-shadow:inset 0 0 0 3px rgba(255,255,255,.8); }
+  .calc-row { display:grid; grid-template-columns:130px 1fr 52px; gap:12px; align-items:center; padding:8px 0; border-bottom:1px dashed var(--border); }
+  .calc-row label { font-size:.84rem; font-weight:600; }
+  .calc-row label small { display:block; font-size:.7rem; color:var(--text-muted); font-weight:500; }
+  .calc-row input[type=range] { width:100%; accent-color:var(--accent); }
+  .calc-row output { font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+  .calc-result { display:flex; align-items:center; gap:18px; margin-top:16px; padding:16px; border-radius:12px; background:var(--surface2); }
+  .letter { width:70px; height:70px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:900; color:#fff; flex-shrink:0; transition:background .3s; }
+  .calc-result b { font-size:1.4rem; }
+  .calc-result p { font-size:.8rem; color:var(--text-muted); }
+  .policy-mini { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+  .pm { padding:14px; border-radius:12px; border:1px solid var(--border); background:var(--surface); display:flex; gap:12px; align-items:flex-start; }
+  .pm .x { width:34px; height:34px; border-radius:50%; background:var(--tag-threat-bg); color:var(--tag-threat); display:flex; align-items:center; justify-content:center; font-weight:900; flex-shrink:0; }
+  .pm b { display:block; font-size:.9rem; }
+  .pm span { font-size:.8rem; color:var(--text-muted); }
 
-        .dropdown-content a {
-            color: black;
-            padding: 12px 16px;
-            text-decoration: none;
-            display: block;
-            transition: background-color 0.3s ease;
-        }
+  /* POLICIES */
+  .policies { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .policy { background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; }
+  .policy-btn { width:100%; display:flex; align-items:center; gap:14px; padding:16px 18px; background:none; border:none; cursor:pointer; text-align:left; font-family:inherit; color:var(--text); }
+  .policy-btn:hover { background:var(--surface2); }
+  .p-icon { width:40px; height:40px; border-radius:10px; background:var(--accent-light); display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+  .policy-btn b { flex:1; font-size:.95rem; }
+  .policy-btn[aria-expanded="true"] .chev { transform:rotate(180deg); }
+  .policy-body { padding:0 18px 18px 72px; font-size:.87rem; color:var(--text-muted); }
+  .policy-body p + p { margin-top:8px; }
+  .callout { background:var(--accent-light); border-left:4px solid var(--accent); padding:10px 12px; border-radius:6px; color:var(--text); font-size:.84rem; margin-top:10px; }
 
-        .dropdown-content a:hover {
-            background-color: #e8f5e8;
-        }
+  /* MATERIALS */
+  .mat-card { display:flex; gap:16px; align-items:center; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:14px;
+              box-shadow:var(--shadow); text-decoration:none; color:var(--text); transition:transform .2s, box-shadow .2s; position:relative; overflow:hidden; }
+  .mat-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); }
+  .mat-card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:6px; background:var(--mc); }
+  .mat-icon { width:54px; height:54px; border-radius:12px; background:var(--mbg); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+  .mat-card b { display:block; font-size:1rem; }
+  .mat-card span { font-size:.8rem; color:var(--text-muted); word-break:break-all; }
+  .req { font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:2px 8px; border-radius:10px; margin-left:6px; vertical-align:middle; }
+  .req.r { background:var(--accent); color:#fff; }
+  .req.o { background:var(--surface2); color:var(--text-muted); border:1px solid var(--border); }
 
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
+  /* QUIZ */
+  .quiz-q { font-size:1.05rem; font-weight:700; margin-bottom:14px; }
+  .quiz-top { display:flex; justify-content:space-between; font-size:.78rem; color:var(--text-muted); margin-bottom:10px; font-weight:600; }
+  .opts { display:grid; gap:8px; }
+  .opt { text-align:left; padding:12px 14px; border-radius:10px; border:1px solid var(--border); background:var(--surface2); color:var(--text);
+         font-family:inherit; font-size:.9rem; cursor:pointer; transition:border-color .2s, background .2s; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt.correct { border-color:var(--ok); background:var(--tag-act-bg); font-weight:700; }
+  .opt.wrong { border-color:var(--tag-threat); background:var(--tag-threat-bg); }
+  .opt:disabled { cursor:default; }
+  .feedback { margin-top:12px; font-size:.86rem; padding:10px 12px; border-radius:8px; background:var(--surface2); display:none; }
+  .feedback.show { display:block; }
+  .quiz-foot { display:flex; justify-content:flex-end; margin-top:14px; gap:8px; }
+  .btn { background:var(--accent); color:#fff; border:none; border-radius:10px; padding:10px 18px; font-weight:700; cursor:pointer; font-family:inherit; font-size:.86rem; }
+  .btn:hover { background:var(--accent2); }
+  .btn.ghost { background:var(--surface2); color:var(--text); border:1px solid var(--border); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .score-big { text-align:center; padding:20px; }
+  .score-big b { font-size:3rem; font-weight:900; color:var(--accent); display:block; }
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
+  /* TOAST / FOOTER / TOP */
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--header-bg); color:#fff;
+           padding:10px 18px; border-radius:10px; font-size:.86rem; font-weight:600; box-shadow:var(--shadow-hover); transition:transform .3s; z-index:200; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .to-top { position:fixed; right:20px; bottom:20px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:#fff; border:none;
+            font-size:1.2rem; cursor:pointer; box-shadow:var(--shadow-hover); opacity:0; pointer-events:none; transition:opacity .3s; z-index:150; }
+  .to-top.show { opacity:1; pointer-events:auto; }
+  footer { text-align:center; padding:20px; font-size:.78rem; color:var(--text-muted); border-top:1px solid var(--border); }
 
-        .content-section {
-            display: none;
-            background: white;
-            border-radius: 10px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            border-left: 5px solid #2d5016;
-        }
+  .reveal { opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { transition:none !important; animation:none !important; }
+    .reveal { opacity:1; transform:none; }
+  }
 
-        .content-section.active {
-            display: block;
-            animation: fadeIn 0.5s ease-in;
-        }
+  @media (max-width:960px) {
+    .hero-inner, .instructor, .grid-2, .policies { grid-template-columns:1fr; }
+    .grid-3, .key-dates { grid-template-columns:1fr; }
+    .timeline { grid-template-columns:repeat(4,1fr); row-gap:18px; }
+    .outcome-grid { grid-template-columns:1fr; }
+  }
+  @media (max-width:600px) {
+    .hero h2 { font-size:1.6rem; }
+    .hours-grid { grid-template-columns:repeat(2,1fr); }
+    .brand-text p, .hide-sm { display:none; }
+    .concept-body, .policy-body { padding-left:20px; }
+    .calc-row { grid-template-columns:100px 1fr 44px; }
+    .policy-mini { grid-template-columns:1fr; }
+    .secnav { top:68px; }
+  }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            color: #2d5016;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            border-bottom: 2px solid #4a7c23;
-            padding-bottom: 0.5rem;
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin: 1.5rem 0;
-        }
-
-        .info-card {
-            background-color: #f8f8f8;
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid #e0e0e0;
-        }
-
-        .info-card h3 {
-            color: #2d5016;
-            margin-bottom: 0.5rem;
-        }
-
-        .schedule-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1rem 0;
-            background: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .schedule-table th,
-        .schedule-table td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #e0e0e0;
-        }
-
-        .schedule-table th {
-            background-color: #2d5016;
-            color: white;
-            font-weight: bold;
-        }
-
-        .schedule-table tr:nth-child(even) {
-            background-color: #f8f8f8;
-        }
-
-        .schedule-table tr:hover {
-            background-color: #e8f5e8;
-        }
-
-        .grade-breakdown {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin: 1rem 0;
-        }
-
-        .grade-item {
-            background: linear-gradient(135deg, #2d5016, #4a7c23);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .grade-item h4 {
-            font-size: 1.2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .grade-item .percentage {
-            font-size: 2rem;
-            font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .highlight-box {
-            background-color: #e8f5e8;
-            border: 2px solid #4a7c23;
-            padding: 1rem;
-            border-radius: 8px;
-            margin: 1rem 0;
-        }
-
-        .warning-box {
-            background-color: #fff3e0;
-            border: 2px solid #ff9800;
-            padding: 1rem;
-            border-radius: 8px;
-            margin: 1rem 0;
-        }
-
-        .concepts-list {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        .concepts-list li {
-            padding: 0.5rem 0;
-            padding-left: 2rem;
-            position: relative;
-        }
-
-        .concepts-list li::before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #2d5016;
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .footer {
-            background-color: #1a4513;
-            color: white;
-            text-align: center;
-            padding: 2rem 0;
-            margin-top: 3rem;
-        }
-
-        @media (max-width: 768px) {
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .container {
-                padding: 1rem;
-            }
-            
-            .content-section {
-                padding: 1rem;
-            }
-        }
-    </style>
+  @media print {
+    header, .secnav, .to-top, .toast, .toolbar, .progress-wrap, #quiz, .nav-btns, .hbtn, .expand-all, .calc-wrap { display:none !important; }
+    body { background:#fff; color:#000; }
+    .hero { background:#1a1e2e !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    .reveal { opacity:1; transform:none; }
+    .concept-body[hidden], .policy-body[hidden] { display:block !important; }
+    .panel, .concept, .policy { box-shadow:none; break-inside:avoid; }
+  }
+</style>
 </head>
 <body>
-    <div class="header">
-        <h1>LAN-153: IT Security Essentials (Security+)</h1>
-        <p>Fall 2026 • Dr. John Sands • Moraine Valley Community College</p>
+
+<header>
+  <div class="header-inner">
+    <a class="header-brand" href="index.html" title="Back to Course Navigation">
+      <div class="brand-icon">S+</div>
+      <div class="brand-text">
+        <h1>LAN-153 Course Syllabus</h1>
+        <p>IT Security Essentials (Security+) — Section 300 · Spring 2027</p>
+      </div>
+    </a>
+    <div class="header-right">
+      <a class="hbtn hide-sm" href="index.html">← Course Home</a>
+      <button class="hbtn" type="button" onclick="window.print()">🖨️ Print</button>
+      <button class="hbtn" type="button" id="themeBtn" onclick="toggleTheme()">🌙 Dark</button>
     </div>
+  </div>
+</header>
 
-    <nav class="navigation">
-        <div class="nav-container">
-            <div class="dropdown">
-                <button class="dropdown-button">Navigate Syllabus ▼</button>
-                <div class="dropdown-content">
-                    <a href="#" onclick="showSection('instructor-info')">Instructor & Registration Info</a>
-                    <a href="#" onclick="showSection('course-info')">Course Information</a>
-                    <a href="#" onclick="showSection('schedule')">Course Schedule</a>
-                    <a href="#" onclick="showSection('assignments')">Assignments & Grading</a>
-                    <a href="#" onclick="showSection('policies')">Policies & Procedures</a>
-                </div>
-            </div>
-        </div>
-    </nav>
+<nav class="secnav" aria-label="Syllabus sections">
+  <div class="secnav-inner" id="secnav">
+    <a href="#overview">Overview</a>
+    <a href="#instructor">Instructor</a>
+    <a href="#course">Course Info</a>
+    <a href="#concepts">Concepts</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#grading">Grading</a>
+    <a href="#policies">Policies</a>
+    <a href="#materials">Materials</a>
+    <a href="#quiz">Syllabus Check</a>
+  </div>
+  <div class="read-progress" id="readProgress"></div>
+</nav>
 
-    <div class="container">
-        <!-- Instructor Information Section -->
-        <div id="instructor-info" class="content-section active">
-            <h2 class="section-title">Instructor & Registration Information</h2>
-            
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>Instructor Details</h3>
-                    <p><strong>Name:</strong> Dr. John Sands</p>
-                    <p><strong>Email:</strong> sands@morainevalley.edu</p>
-                    <p><strong>Phone:</strong> 708-974-5426</p>
-                    <p><strong>Office:</strong> T518</p>
-                    <p><strong>Office Hours:</strong> Mon 5PM, Tues 12PM, Wed 12PM, Thur 6PM</p>
-                </div>
-                
-                <div class="info-card">
-                    <h3>Course Schedule</h3>
-                    <p><strong>Section:</strong> LAN153-300</p>
-                    <p><strong>Meeting Time:</strong> Saturday</p>
-                    <p><strong>Room:</strong> Online</p>
-                    <p><strong>First Day:</strong> 8/29/2026</p>
-                    <p><strong>Last Day:</strong> 10/17/2026</p>
-                    <p><strong>Final Exam:</strong> 10/17/2026</p>
-                </div>
-            </div>
-
-            <div class="highlight-box">
-                <h3>Registration Office Hours</h3>
-                <p><strong>Monday-Tuesday:</strong> 8:30am - 6:00pm</p>
-                <p><strong>Wednesday-Friday:</strong> 8:30am - 5:00pm</p>
-                <p><strong>Location:</strong> Building S, Room 111A</p>
-                <p><strong>Phone:</strong> (708) 974-2110</p>
-            </div>
-        </div>
-
-        <!-- Course Information Section -->
-        <div id="course-info" class="content-section">
-            <h2 class="section-title">Course Information</h2>
-            
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>Course Details</h3>
-                    <p><strong>Course Number:</strong> LAN-153</p>
-                    <p><strong>Course Title:</strong> IT Security Essentials (Security+)</p>
-                    <p><strong>Credit Hours:</strong> 3</p>
-                    <p><strong>Contact Hours:</strong> 4 (2 Lecture/Demo + 2 Lab/Studio)</p>
-                    <p><strong>Prerequisite:</strong> LAN-122 or consent of instructor</p>
-                </div>
-                
-                <div class="info-card">
-                    <h3>Required Materials</h3>
-                    <p><strong>Textbook:</strong> Provided by instructor</p>
-                    <p><strong>Optional:</strong> CompTIA Security+ Certification Kit: Exam SY0-701</p>
-                    <p><strong>Documentation:</strong> MLA and APA accepted</p>
-                </div>
-            </div>
-
-            <div class="highlight-box">
-                <h3>Course Description</h3>
-                <p>This course introduces the basic principles of network security. Students will be introduced to computer network vulnerabilities and threats and how to safeguard computer networks from those vulnerabilities and threats. This course will expose students to network security planning, network security technology, network security organization and the legal and ethical issues associated with network security. This course is designed to prepare successful students for the CompTIA Security+ certification.</p>
-            </div>
-
-            <h3>Major Course Concepts</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4 style="color: #2d5016; margin-bottom: 0.5rem;">A. Network Security Basics</h4>
-                    <ul class="concepts-list">
-                        <li>Security Definitions, Network security principles and objectives</li>
-                        <li>Network security architecture, model, and layers</li>
-                        <li>Network threats, confidentiality, integrity and availability</li>
-                        <li>Accountability, auditability, and non-repudiation</li>
-                    </ul>
-                </div>
-                
-                <div class="info-card">
-                    <h4 style="color: #2d5016; margin-bottom: 0.5rem;">B. Network Security Planning</h4>
-                    <ul class="concepts-list">
-                        <li>Network risk management and network security policy</li>
-                        <li>Continuity of operations and security maintenance</li>
-                        <li>Policy, procedures, standards, and guidelines</li>
-                    </ul>
-                </div>
-                
-                <div class="info-card">
-                    <h4 style="color: #2d5016; margin-bottom: 0.5rem;">C. Network Security Technology</h4>
-                    <ul class="concepts-list">
-                        <li>Cryptography, virtual private networks, firewalls and intrusion detection systems</li>
-                        <li>Scanning and analysis tools and access controls</li>
-                    </ul>
-                </div>
-                
-                <div class="info-card">
-                    <h4 style="color: #2d5016; margin-bottom: 0.5rem;">D. Network Security Organization</h4>
-                    <ul class="concepts-list">
-                        <li>The organization and security</li>
-                        <li>Personnel and security</li>
-                        <li>The Computer Incident Response Team (CIRT)</li>
-                    </ul>
-                </div>
-                
-                <div class="info-card">
-                    <h4 style="color: #2d5016; margin-bottom: 0.5rem;">E. Legal, Privacy, and Ethical Issues</h4>
-                    <ul class="concepts-list">
-                        <li>US Laws and Network Security</li>
-                        <li>Privacy and network security</li>
-                        <li>Ethics and Network Security</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
-        <!-- Course Schedule Section -->
-        <div id="schedule" class="content-section">
-            <h2 class="section-title">Course Schedule - CompTIA Security+ SY0-701</h2>
-            
-            <table class="schedule-table">
-                <thead>
-                    <tr>
-                        <th>Week</th>
-                        <th>Domain/Topic</th>
-                        <th>Labs & Exercises</th>
-                        <th>Assessment</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Week 1</strong></td>
-                        <td><strong>Domain 1 - General Security Concepts (12%)</strong><br>
-                            Security fundamentals, security principles, security models</td>
-                        <td>Lab 02: Analyze Types of Malware and Application Attacks
-                            <br>Lab 14: Cryptography Concepts
-                            <br>Exercise 1: Cybersecurity Controls</td>
-                        <td>No Exam - Prepare for Exam 1: Domain 1</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 2</strong></td>
-                        <td><strong>Domain 2 - Threats, Vulnerabilities, and Mitigations (22%)</strong><br>
-                            Attack types, vulnerabilities, threat intelligence, mitigation techniques</td>
-                        <td>Lab 04:Investigating ARP Poisoning<br>Lab 17:Configuring a Network-Based Firewall<br>Exercise 2: Hashing Tools</td>
-                        <td>Exam 1: Domain 1</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 3</strong></td>
-                        <td><strong>Domain 3 - Security Architecture (18%)</strong><br>
-                            Security design principles, enterprise security, infrastructure concepts</td>
-                        <td>Lab 07:Performing Active Reconnaissance <br>Exercise 3: NIST SP800-171</td>
-                        <td>Prepare for Exam 2: Domain 2</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 4</strong></td>
-                        <td><strong>Domain 4 - Security Operations Part 1 (28%)</strong><br>
-                            Security monitoring, incident response, digital forensics</td>
-                        <td>Lab 22: Capturing Network Traffic<br>Exercise 4: Asset Inventory Report</td>
-                        <td>Exam 2: Domain 2</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 5</strong></td>
-                        <td><strong>Domain 4 - Security Operations Part 2 (28%)</strong><br>
-                            Log analysis, SIEM, vulnerability management</td>
-                        <td>Lab 08: Identifying & Analyzing Network/Host IDS Alerts <br>Exercise 5: Access Control Matrix</td>
-                        <td>Exam 3: Domain 3</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 6</strong></td>
-                        <td><strong>Domain 5 - Security Program Management Part 1 (20%)</strong><br>
-                            Governance, risk management, compliance</td>
-                        <td>Lab 18: Wireless Security<br>Exercise 6: Vulnerability Scan Reports</td>
-                        <td>Exam 4: Domain 4</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 7</strong></td>
-                        <td><strong>Domain 5 - Security Program Management Part 2 (20%)</strong><br>
-                            Security awareness, training, business continuity</td>
-                        <td>Lab 01: Security Information and Event Management<br>Exercise 7: Incident Response Plan</td>
-                        <td>Exam 5: Domain 5</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Week 8</strong></td>
-                        <td><strong>Final Assessments</strong><br>
-                            Comprehensive review and final project</td>
-                        <td>Final Project Presentation</td>
-                        <td><strong>Final Comprehensive Exam</strong></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- Assignments & Grading Section -->
-        <div id="assignments" class="content-section">
-            <h2 class="section-title">Assignments & Grading</h2>
-            
-            <table class="schedule-table">
-                <thead>
-                    <tr>
-                        <th>Assignment Type</th>
-                        <th>Quantity</th>
-                        <th>Percentage of Grade</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Labs</td>
-                        <td>10</td>
-                        <td>50%</td>
-                    </tr>
-                    <tr>
-                        <td>Exercises</td>
-                        <td>7</td>
-                        <td>15%</td>
-                    </tr>
-                    <tr>
-                        <td>Domain Exams</td>
-                        <td>5</td>
-                        <td>25%</td>
-                    </tr>
-                    <tr>
-                        <td>Final Exam</td>
-                        <td>1</td>
-                        <td>10%</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="highlight-box">
-                <h3>Grade Scale</h3>
-                <div class="grade-breakdown">
-                    <div class="grade-item">A<br>92-100%</div>
-                    <div class="grade-item">B<br>85-91%</div>
-                    <div class="grade-item">C<br>77-84%</div>
-                    <div class="grade-item">D<br>70-76%</div>
-                    <div class="grade-item">F<br>Below 70%</div>
-                </div>
-            </div>
-
-            <div class="warning-box">
-                <h3>⚠️ Assignment Policies</h3>
-                <ul class="concepts-list">
-                    <li><strong>Make-up Policy:</strong> No makeup assignments unless otherwise indicated by the instructor</li>
-                    <li><strong>Extra Credit:</strong> No extra credit assignments available in this class</li>
-                    <li><strong>Late Work:</strong> Contact instructor for late submission policies</li>
-                    <li><strong>Final Exam:</strong> Attendance is mandatory - no make-up dates available</li>
-                </ul>
-            </div>
-        </div>
-
-        <!-- Policies & Procedures Section -->
-        <div id="policies" class="content-section">
-            <h2 class="section-title">Policies & Procedures</h2>
-            
-            <div class="warning-box">
-                <h3>⚠️ Important Academic Policies</h3>
-                <ul class="concepts-list">
-                    <li>Attendance is expected and required - instructors may assign points for attendance and participation</li>
-                    <li>Excessive absence can affect final grade</li>
-                    <li>Cheating and plagiarism are not allowed and may result in course dismissal</li>
-                    <li>Students must adhere to the Code of Student Conduct</li>
-                </ul>
-            </div>
-
-            <div class="info-grid">
-                <div class="info-card">
-                    <h3>Academic Expectations</h3>
-                    <ul class="concepts-list">
-                        <li>Be courteous of others at all times</li>
-                        <li>Be prepared and participate in class discussions and labs</li>
-                        <li>Stay focused and pay attention during lecture</li>
-                        <li>Work well with others during group labs and activities</li>
-                        <li>Complete all assignments by due dates</li>
-                    </ul>
-                </div>
-                
-                <div class="info-card">
-                    <h3>Academic Integrity</h3>
-                    <ul class="concepts-list">
-                        <li>Cheating and plagiarism violations may result in immediate dismissal</li>
-                        <li>May result in a grade of "F" in the course</li>
-                        <li>Students must follow all academic integrity guidelines</li>
-                        <li>Professional ethical standards are expected</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="highlight-box">
-                <h3>Computer-Integrated Technologies Department Code of Academic Integrity</h3>
-                <p>The faculty of the Computer-Integrated Technologies Department believes that the Moraine Valley Community College Code of Academic Integrity is important because of the professional, academic, and ethical requirements that align the departmental curriculum to the expectations of the occupational environment that our students will be entering.</p>
-                <br>
-                <p>Students are expected to complete all course requirements in a way that reflects the values of the Code of Academic Integrity and encourage others to do the same. Adherence to the Code of Academic Integrity will enable students to participate gainfully in a collegiate learning environment with a high degree of professional ethics and standards, thereby empowering them to be successful after leaving Moraine Valley Community College.</p>
-            </div>
-
-            <div class="warning-box">
-                <h3>⚠️ Cautionary Statement</h3>
-                <p>Students with an impaired ability to concentrate may risk jeopardizing safety in the classroom for themselves, their classmates and their instructor. If your ability to concentrate is impaired you should discuss this matter with your instructor prior to operating equipment or performing a laboratory procedure.</p>
-            </div>
-        </div>
+<!-- HERO / OVERVIEW -->
+<div class="hero" id="overview">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Moraine Valley Community College · Academic Affairs</span>
+      <h2>IT Security Essentials<br>(CompTIA Security+)</h2>
+      <p class="sub">An introduction to the principles of network security: vulnerabilities and threats, how to safeguard networks against them, security planning, technology, organization, and the legal and ethical issues of the field.</p>
+      <div class="fact-row">
+        <div class="fact"><b>LAN-153</b><span>Section 300</span></div>
+        <div class="fact"><b>3</b><span>Credit Hours</span></div>
+        <div class="fact"><b>Online</b><span>Saturdays</span></div>
+        <div class="fact"><b>8</b><span>Weeks</span></div>
+      </div>
     </div>
-
-    <div class="footer">
-        <p>&copy; 2026 Moraine Valley Community College - Computer-Integrated Technologies Department</p>
-        <p>LAN-153: IT Security Essentials (Security+) | Dr. John Sands</p>
+    <div class="countdown-card" aria-live="polite">
+      <h3 id="cdLabel">Semester Status</h3>
+      <div class="cd-status" id="cdStatus">Loading…</div>
+      <div class="cd-grid">
+        <div class="cd-box"><b id="cdDays">–</b><span>Days</span></div>
+        <div class="cd-box"><b id="cdHours">–</b><span>Hours</span></div>
+        <div class="cd-box"><b id="cdMins">–</b><span>Minutes</span></div>
+      </div>
+      <div class="term-bar" role="progressbar" aria-label="Semester progress" aria-valuemin="0" aria-valuemax="100" id="termBar"><div class="term-fill" id="termFill"></div></div>
+      <div class="term-labels"><span>Jan 23</span><span>Final · Mar 5</span><span>Mar 12</span></div>
     </div>
+  </div>
+</div>
 
-    <script>
-        function showSection(sectionId) {
-            // Hide all sections
-            const sections = document.querySelectorAll('.content-section');
-            sections.forEach(section => {
-                section.classList.remove('active');
-            });
-            
-            // Show selected section
-            const targetSection = document.getElementById(sectionId);
-            if (targetSection) {
-                targetSection.classList.add('active');
-                targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }
+<main>
 
-        // Add some interactive features
-        document.addEventListener('DOMContentLoaded', function() {
-            // Add hover effects to info cards
-            const infoCards = document.querySelectorAll('.info-card');
-            infoCards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-5px)';
-                    this.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
-                    this.style.transition = 'all 0.3s ease';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0)';
-                    this.style.boxShadow = 'none';
-                });
-            });
+  <!-- INSTRUCTOR -->
+  <section id="instructor" class="reveal">
+    <div class="section-label">👤 Instructor &amp; Section Information</div>
+    <div class="instructor">
+      <div class="panel">
+        <div class="inst-head">
+          <div class="avatar">JS</div>
+          <div><h3>John Sands</h3><p>Department of Engineering &amp; Technology</p></div>
+        </div>
+        <ul class="contact-list">
+          <li><span class="ic">✉️</span><div><span class="lbl">Email</span>sands@morainevalley.edu</div>
+            <button class="mini-btn" type="button" onclick="copyText('sands@morainevalley.edu','Email address copied')">Copy</button></li>
+          <li><span class="ic">📞</span><div><span class="lbl">Office Phone</span>708-974-5426</div>
+            <a class="mini-btn" href="tel:+17089745426">Call</a></li>
+          <li><span class="ic">🏢</span><div><span class="lbl">Office</span>T401</div></li>
+          <li><span class="ic">📬</span><div><span class="lbl">Mailbox</span>T518</div></li>
+        </ul>
+        <div class="section-meta">
+          <div class="meta"><span>Semester</span><b>Spring 2027</b></div>
+          <div class="meta"><span>Section</span><b>300</b></div>
+          <div class="meta"><span>Room</span><b>Online</b></div>
+          <div class="meta"><span>Meets</span><b>Saturday</b></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1rem;margin-bottom:4px;">🕒 Office Hours</h3>
+        <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:10px;">Today's office hours are highlighted.</p>
+        <div class="hours-grid" id="hoursGrid">
+          <div class="hour-card" data-day="1"><div class="day">Mon</div><div class="time">7:30 am</div><span class="mode campus">On campus</span></div>
+          <div class="hour-card" data-day="2"><div class="day">Tue</div><div class="time">8:00 am</div><span class="mode campus">On campus</span></div>
+          <div class="hour-card" data-day="3"><div class="day">Wed</div><div class="time">1:00 pm</div><span class="mode online">Online</span></div>
+          <div class="hour-card" data-day="4"><div class="day">Thu</div><div class="time">7:00 pm</div><span class="mode online">Online</span></div>
+        </div>
+        <p class="hours-note" id="hoursNote"></p>
+        <div class="key-dates" style="grid-template-columns:1fr;margin-top:16px;">
+          <div class="kd"><div class="cal"><i>JAN</i><b>23</b></div><div><strong>First Day of Class</strong><span>Saturday, January 23, 2027</span></div></div>
+          <div class="kd"><div class="cal"><i>MAR</i><b>5</b></div><div><strong>Final Exam</strong><span>Friday, March 5, 2027</span></div></div>
+          <div class="kd"><div class="cal"><i>MAR</i><b>12</b></div><div><strong>Last Day</strong><span>Friday, March 12, 2027</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            // Add click functionality to table rows for better interaction
-            const tableRows = document.querySelectorAll('.schedule-table tbody tr');
-            tableRows.forEach(row => {
-                row.addEventListener('click', function() {
-                    // Remove previous highlights
-                    tableRows.forEach(r => r.style.backgroundColor = '');
-                    // Highlight clicked row
-                    this.style.backgroundColor = '#c8e6c9';
-                });
-            });
+  <!-- COURSE INFO -->
+  <section id="course" class="reveal">
+    <div class="section-label">📘 Course Information <small>Effective date: Aug 2027</small></div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3 style="font-size:1rem;margin-bottom:10px;">Catalog Description</h3>
+        <p class="desc">This course introduces the basic principles of network security. The student will be introduced to computer network vulnerabilities and threats and how to safeguard computer networks from those vulnerabilities and threats.</p>
+        <p class="desc">This course will expose the student to network security planning, network security technology, network security organization and the legal and ethical issues associated with network security. It is designed to prepare the successful student for the <strong>CompTIA Security+</strong> certification.</p>
+        <div class="chip-row">
+          <span class="chip">Prerequisite: LAN-122 or consent of instructor</span>
+          <span class="chip neutral">Corequisite: None</span>
+          <span class="chip neutral">Course fee required</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="font-size:1rem;margin-bottom:14px;">Weekly Contact Hours</h3>
+        <div class="hours-visual">
+          <div class="hv-row"><span class="hv-label">Lecture / Demo</span>
+            <div class="hv-track"><div class="hv-block" style="background:var(--tag-arch)">1</div><div class="hv-block" style="background:var(--tag-arch)">2</div><div class="hv-block empty"></div><div class="hv-block empty"></div></div></div>
+          <div class="hv-row"><span class="hv-label">Lab / Studio</span>
+            <div class="hv-track"><div class="hv-block empty"></div><div class="hv-block empty"></div><div class="hv-block" style="background:var(--tag-lab)">3</div><div class="hv-block" style="background:var(--tag-lab)">4</div></div></div>
+          <div class="hv-row"><span class="hv-label">Total</span>
+            <div class="hv-track"><div class="hv-block" style="background:var(--accent)">4 contact hours</div></div></div>
+          <div class="big-credit"><b>3</b><div><strong>Credit Hours</strong><br><span style="font-size:.8rem;color:var(--text-muted)">2 lecture + 2 lab = 4 total contact hours per week</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            // Add a progress indicator for the course
-            const currentDate = new Date();
-            const startDate = new Date('2026-08-29');
-            const endDate = new Date('2026-10-17');
-            
-            if (currentDate >= startDate && currentDate <= endDate) {
-                const progress = ((currentDate - startDate) / (endDate - startDate)) * 100;
-                const progressBar = document.createElement('div');
-                progressBar.style.cssText = `
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    width: ${progress}%;
-                    height: 4px;
-                    background: linear-gradient(90deg, #2d5016, #4a7c23);
-                    z-index: 9999;
-                    transition: width 0.3s ease;
-                `;
-                document.body.appendChild(progressBar);
-            }
-        });
+  <!-- CONCEPTS -->
+  <section id="concepts" class="reveal">
+    <div class="section-label">🧭 Major Course Concepts
+      <button class="expand-all" type="button" id="expandAll" onclick="toggleAllConcepts()">Expand all</button></div>
+    <div class="concepts" id="conceptList"></div>
+  </section>
 
-        // Add keyboard navigation
-        document.addEventListener('keydown', function(event) {
-            if (event.altKey) {
-                const sections = ['instructor-info', 'course-info', 'schedule', 'assignments', 'policies'];
-                const currentActive = document.querySelector('.content-section.active');
-                const currentIndex = sections.findIndex(id => document.getElementById(id) === currentActive);
-                
-                if (event.key === 'ArrowRight' && currentIndex < sections.length - 1) {
-                    showSection(sections[currentIndex + 1]);
-                } else if (event.key === 'ArrowLeft' && currentIndex > 0) {
-                    showSection(sections[currentIndex - 1]);
-                }
-            }
-        });
-    </script>
+  <!-- OUTCOMES -->
+  <section id="outcomes" class="reveal">
+    <div class="section-label">🎓 Expected Outcomes for Student Learning <small>38 outcomes · click to track your mastery</small></div>
+    <div class="toolbar">
+      <label class="sr-only" for="outSearch">Search outcomes</label>
+      <input class="search" id="outSearch" type="search" placeholder="🔍 Search outcomes (e.g. encryption, CIRT, privacy)…">
+      <div id="filterRow" style="display:flex;flex-wrap:wrap;gap:6px;" role="group" aria-label="Filter by concept"></div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progText">0 of 38 mastered</span>
+      <div class="pbar"><div class="pfill" id="progFill"></div></div>
+      <button class="mini-btn" type="button" onclick="resetOutcomes()">Reset</button>
+    </div>
+    <div class="outcome-grid" id="outcomeGrid"></div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" class="reveal">
+    <div class="section-label">📅 Topical Outline &amp; Course Schedule <small>Select a week to see its lessons</small></div>
+    <div class="timeline" id="timeline" role="tablist" aria-label="Course weeks"></div>
+    <div class="panel week-detail" id="weekDetail" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <!-- GRADING -->
+  <section id="grading" class="reveal">
+    <div class="section-label">📊 Graded Assignments &amp; Grading Scale</div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3 style="font-size:1rem;margin-bottom:14px;">Grade Weighting</h3>
+        <div class="donut-wrap">
+          <div class="donut">
+            <svg viewBox="0 0 200 200" id="donutSvg" aria-hidden="true"></svg>
+            <div class="donut-center"><b id="donutPct">100%</b><span id="donutLbl">Final Grade</span></div>
+          </div>
+          <ul class="legend" id="legend"></ul>
+        </div>
+        <h3 style="font-size:1rem;margin:22px 0 4px;">Grading Scale</h3>
+        <div class="scale" id="scale">
+          <div style="flex:70;background:#9e9e9e"><span>F</span><small>&lt; 70</small></div>
+          <div style="flex:7;background:var(--tag-threat)"><span>D</span><small>70–76</small></div>
+          <div style="flex:8;background:var(--tag-gen)"><span>C</span><small>77–84</small></div>
+          <div style="flex:7;background:var(--tag-arch)"><span>B</span><small>85–91</small></div>
+          <div style="flex:9;background:var(--tag-act)"><span>A</span><small>92–100</small></div>
+        </div>
+      </div>
+      <div class="panel calc-wrap">
+        <h3 style="font-size:1rem;margin-bottom:4px;">🧮 What-If Grade Calculator</h3>
+        <p style="font-size:.8rem;color:var(--text-muted);margin-bottom:10px;">Drag the sliders to estimate your final grade.</p>
+        <div id="calcRows"></div>
+        <div class="calc-result">
+          <div class="letter" id="calcLetter">B</div>
+          <div><b id="calcPct">85.0%</b><p id="calcMsg">Weighted course average</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="policy-mini">
+      <div class="pm"><div class="x">✕</div><div><b>No Make-Up Assignments</b><span>There are no make-up assignments unless otherwise indicated by the instructor of this course.</span></div></div>
+      <div class="pm"><div class="x">✕</div><div><b>No Extra Credit</b><span>There are no extra credit assignments in this class.</span></div></div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section id="policies" class="reveal">
+    <div class="section-label">📜 Classroom Policies &amp; Procedures</div>
+    <div class="policies" id="policyList"></div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section id="materials" class="reveal">
+    <div class="section-label">📚 Books, Supplies &amp; Supplementary Materials</div>
+    <div class="grid-2">
+      <a class="mat-card" href="https://sands-mvcc.github.io/lan153/" target="_blank" rel="noopener" style="--mc:var(--accent);--mbg:var(--accent-light)">
+        <div class="mat-icon">🛡️</div>
+        <div><b>LAN-153 Course Site <span class="req r">Required</span></b><span>sands-mvcc.github.io/lan153</span><br>
+        <span style="word-break:normal">12 lessons, 10 learning activities, 8 hands-on labs, and the practice exam.</span></div>
+      </a>
+      <a class="mat-card" href="https://www.myemates.org" target="_blank" rel="noopener" style="--mc:var(--tag-arch);--mbg:var(--tag-arch-bg)">
+        <div class="mat-icon">🌐</div>
+        <div><b>myemates.org <span class="req o">Optional</span></b><span>www.myemates.org</span><br>
+        <span style="word-break:normal">Supplementary reading and practice materials.</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="reveal">
+    <div class="section-label">✅ Syllabus Check <small>Five quick questions — how well do you know the syllabus?</small></div>
+    <div class="panel" id="quizBox"></div>
+  </section>
+
+</main>
+
+<footer>
+  LAN-153 IT Security Essentials (Security+) &nbsp;|&nbsp; Section 300 · Spring 2027 &nbsp;|&nbsp; Moraine Valley Community College &nbsp;|&nbsp; Department of Engineering &amp; Technology
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0})">↑</button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Storage helpers (safe) ---------- */
+function sGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function sSet(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+
+/* ---------- Theme (shares key with course navigation page) ---------- */
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('themeBtn').textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+  sSet('secplus-theme', t);
+}
+function toggleTheme(){ applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'); }
+applyTheme(sGet('secplus-theme') === 'dark' ? 'dark' : 'light');
+
+function toast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function copyText(txt, msg){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast('✓ ' + msg), () => { location.href = 'mailto:' + txt; });
+  } else { location.href = 'mailto:' + txt; }
+}
+function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ---------- Countdown & term progress ---------- */
+const START = new Date(2027,0,23,0,0), FINAL = new Date(2027,2,5,0,0), END = new Date(2027,2,12,23,59);
+function tick(){
+  const now = new Date(); let target, label, status;
+  if (now < START)      { target = START; label = 'Countdown'; status = 'Class begins Saturday, Jan 23'; }
+  else if (now < FINAL) { target = FINAL; label = 'Semester in progress';
+                          status = 'Week ' + Math.min(8, Math.floor((now - START) / 6048e5) + 1) + ' · Final exam in'; }
+  else if (now <= END)  { target = END; label = 'Final stretch'; status = 'Semester ends Friday, Mar 12'; }
+  else                  { target = null; label = 'Semester complete'; status = 'Spring 2027 has ended'; }
+  document.getElementById('cdLabel').textContent = label;
+  document.getElementById('cdStatus').textContent = status;
+  const diff = target ? Math.max(0, target - now) : 0;
+  document.getElementById('cdDays').textContent = Math.floor(diff / 864e5);
+  document.getElementById('cdHours').textContent = Math.floor(diff % 864e5 / 36e5);
+  document.getElementById('cdMins').textContent = Math.floor(diff % 36e5 / 6e4);
+  const pct = Math.max(0, Math.min(100, (now - START) / (END - START) * 100));
+  document.getElementById('termFill').style.width = pct + '%';
+  document.getElementById('termBar').setAttribute('aria-valuenow', Math.round(pct));
+}
+tick(); setInterval(tick, 30000);
+
+/* ---------- Office hours: highlight today ---------- */
+(function(){
+  const d = new Date().getDay(); const card = document.querySelector('.hour-card[data-day="'+d+'"]');
+  const note = document.getElementById('hoursNote');
+  if (card) { card.classList.add('today'); note.textContent = '⭐ Office hours are available today. Online hours are held virtually — email ahead for the meeting link.'; }
+  else note.textContent = 'No office hours today. Online hours are held virtually — email ahead for the meeting link.';
+})();
+
+/* ---------- Concepts ---------- */
+const CONCEPTS = [
+  { k:'A', t:'Network Security Basics', c:'gen', items:[
+    'Security definitions, network security principles and objectives',
+    'Network security architecture, model, and layers',
+    'Network threats, confidentiality, integrity and availability',
+    'Accountability, auditability, and non-repudiation',
+    '*Case study of the network security policy of the student’s parent organization'] },
+  { k:'B', t:'Network Security Planning', c:'threat', items:[
+    'Network risk management and network security policy',
+    'Continuity of operations and security maintenance',
+    'Policy, procedures, standards, and guidelines',
+    '*Case study of a risk assessment of the student’s parent organization'] },
+  { k:'C', t:'Network Security Technology', c:'arch', items:[
+    'Cryptography, virtual private networks, firewalls and intrusion detection systems',
+    'Scanning and analysis tools and access controls'] },
+  { k:'D', t:'Network Security Organization', c:'ops', items:[
+    'The organization and security',
+    'Personnel and security',
+    'The Computer Incident Response Team (CIRT)',
+    'The security function, including organization, location, responsibility, and resources',
+    '*Case study to create a Computer Incident Response Team'] },
+  { k:'E', t:'Legal, Privacy, and Ethical Issues', c:'gov', items:[
+    'US laws and network security',
+    'Privacy and network security',
+    'Ethics and network security',
+    '*Class exercise in developing a code of network security ethics'] }
+];
+const cl = document.getElementById('conceptList');
+CONCEPTS.forEach(c => {
+  const cases = c.items.filter(i => i[0] === '*').length;
+  const div = document.createElement('div');
+  div.className = 'concept';
+  div.style.cssText = `--c:var(--tag-${c.c});--cbg:var(--tag-${c.c}-bg)`;
+  div.innerHTML = `
+    <button class="concept-btn" type="button" aria-expanded="false" aria-controls="cb-${c.k}" id="cbtn-${c.k}">
+      <span class="c-letter">${c.k}</span>
+      <span class="c-title"><b>${c.t}</b><span>${c.items.length} topics${cases ? ' · ' + cases + ' applied exercise' : ''}</span></span>
+      <span class="chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="concept-body" id="cb-${c.k}" role="region" aria-labelledby="cbtn-${c.k}" hidden>
+      <ol>${c.items.map(i => i[0] === '*'
+          ? `<li class="case">${i.slice(1)}<span class="case-tag">Applied</span></li>`
+          : `<li>${i}</li>`).join('')}</ol>
+      <div class="concept-link"><button type="button" data-filter="${c.k}">View related learning outcomes →</button></div>
+    </div>`;
+  cl.appendChild(div);
+});
+cl.addEventListener('click', e => {
+  const b = e.target.closest('.concept-btn');
+  if (b) { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', !open); document.getElementById(b.getAttribute('aria-controls')).hidden = open; syncExpandAll(); }
+  const f = e.target.closest('[data-filter]');
+  if (f) { setFilter(f.dataset.filter); document.getElementById('outcomes').scrollIntoView(); }
+});
+function toggleAllConcepts(){
+  const btns = [...cl.querySelectorAll('.concept-btn')];
+  const anyClosed = btns.some(b => b.getAttribute('aria-expanded') === 'false');
+  btns.forEach(b => { b.setAttribute('aria-expanded', anyClosed); document.getElementById(b.getAttribute('aria-controls')).hidden = !anyClosed; });
+  syncExpandAll();
+}
+function syncExpandAll(){
+  const anyClosed = [...cl.querySelectorAll('.concept-btn')].some(b => b.getAttribute('aria-expanded') === 'false');
+  document.getElementById('expandAll').textContent = anyClosed ? 'Expand all' : 'Collapse all';
+}
+
+/* ---------- Outcomes ---------- */
+const OUTCOMES = [
+  ['A','Understand computer, network and information security.'],
+  ['A','Explain why network security is important.'],
+  ['A','Explain network security prevention, detection and response.'],
+  ['A','Define and explain the concept of network confidentiality, integrity and availability.'],
+  ['A','Define and explain the concept of non-repudiation.'],
+  ['D','Understand management’s role in the development, implementation and maintenance of network security.'],
+  ['D','Understand the value of education, training and awareness programs to the organization.'],
+  ['A','Understand security architecture, its principles, components and employment.'],
+  ['B','Define risk management and its role in security policy and security architecture.'],
+  ['B','Understand the relationship between risk, threats, vulnerabilities and countermeasures.'],
+  ['B','Identify and describe risk mitigation strategies.'],
+  ['B','Define and describe Disaster Recovery Plans.'],
+  ['B','Define and describe an Incident Response Plan.'],
+  ['B','Define and describe a Business Continuity Plan.'],
+  ['C','Describe the various functions related to database security.'],
+  ['B','Describe and understand a feasibility study.'],
+  ['B','Understand the need for constantly evaluating the status of security management.'],
+  ['B','Understand the difference between policies, procedures, standards and guidelines.'],
+  ['C','Understand the process of encryption and define the key cryptography terms.'],
+  ['C','Understand the difference between asymmetric and symmetric encryption.'],
+  ['C','Discuss scanning and analysis tools.'],
+  ['C','Describe the various types of firewalls.'],
+  ['C','Describe the various types of Intrusion Detection Systems.'],
+  ['C','Describe the operation of Virtual Private Networks.'],
+  ['C','Understand the importance of authentication and the characteristics of a good password.'],
+  ['C','Describe the various approaches to biometrics access control.'],
+  ['D','Understand the position of the network security element within the organization.'],
+  ['D','Understand the skills required to staff the network security element.'],
+  ['D','Describe the functional elements associated with network security.'],
+  ['D','Understand the relationship between an organization’s employment practices and policies and the network security function.'],
+  ['D','Understand the position of the CIRT element within the security function.'],
+  ['D','Explain the various credentials that can be acquired by the security professional and their value.'],
+  ['E','Identify and explain the major laws relating to network security.'],
+  ['E','Understand the issue of privacy and its impact upon the network security function.'],
+  ['E','Understand the issue of ethics and its relationship to the security function.'],
+  ['E','Explain the difference between ethics and laws, and explain the purpose of a code of ethics.'],
+  ['E','Understand the potential for organizational liability with regard to network security.'],
+  ['E','Understand and describe the tradeoffs between security, privacy and operations.']
+];
+const CMAP = Object.fromEntries(CONCEPTS.map(c => [c.k, c]));
+let done = new Set(JSON.parse(sGet('lan153-syl-outcomes') || '[]'));
+let activeFilter = 'all';
+const fr = document.getElementById('filterRow');
+fr.innerHTML = `<button class="filter" type="button" data-f="all" aria-pressed="true">All</button>` +
+  CONCEPTS.map(c => `<button class="filter" type="button" data-f="${c.k}" aria-pressed="false" style="--fc:var(--tag-${c.c})" title="${c.t}">${c.k} · ${c.t.replace('Network Security ','').replace(', and',' &')}</button>`).join('');
+fr.addEventListener('click', e => { const b = e.target.closest('.filter'); if (b) setFilter(b.dataset.f); });
+function setFilter(f){
+  activeFilter = f;
+  fr.querySelectorAll('.filter').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+  renderOutcomes();
+}
+document.getElementById('outSearch').addEventListener('input', renderOutcomes);
+function renderOutcomes(){
+  const q = document.getElementById('outSearch').value.trim().toLowerCase();
+  const g = document.getElementById('outcomeGrid'); let html = '';
+  OUTCOMES.forEach(([k, txt], i) => {
+    const n = i + 1;
+    if (activeFilter !== 'all' && k !== activeFilter) return;
+    if (q && !txt.toLowerCase().includes(q)) return;
+    const c = CMAP[k];
+    let shown = esc(txt);
+    if (q) shown = shown.replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')','ig'), '<mark>$1</mark>');
+    html += `<label class="outcome ${done.has(n) ? 'done' : ''}" style="--oc:var(--tag-${c.c});--obg:var(--tag-${c.c}-bg)">
+      <input type="checkbox" data-n="${n}" ${done.has(n) ? 'checked' : ''} aria-label="Mark outcome ${n} as mastered">
+      <span class="o-num">${done.has(n) ? '✓' : n}</span>
+      <span class="o-text">${shown}<span class="o-tag">${k} · ${c.t}</span></span></label>`;
+  });
+  g.innerHTML = html || '<div class="empty-msg">No outcomes match your search.</div>';
+  const pct = done.size / OUTCOMES.length * 100;
+  document.getElementById('progText').textContent = `${done.size} of ${OUTCOMES.length} mastered`;
+  document.getElementById('progFill').style.width = pct + '%';
+}
+document.getElementById('outcomeGrid').addEventListener('change', e => {
+  const n = +e.target.dataset.n; if (!n) return;
+  e.target.checked ? done.add(n) : done.delete(n);
+  sSet('lan153-syl-outcomes', JSON.stringify([...done]));
+  if (done.size === OUTCOMES.length) toast('🎉 All 38 outcomes marked as mastered!');
+  renderOutcomes();
+  const el = document.querySelector(`input[data-n="${n}"]`); if (el) el.focus();
+});
+function resetOutcomes(){ done.clear(); sSet('lan153-syl-outcomes','[]'); renderOutcomes(); toast('Outcome tracker reset'); }
+renderOutcomes();
+
+/* ---------- Schedule ---------- */
+const LESSONS = {1:'Security Fundamentals',2:'Cryptography & PKI',3:'Threat Actors & Attack Surface',4:'Vulnerabilities & Mitigation',
+  5:'Secure Architecture',6:'Network & Infrastructure Security',7:'Identity & Access Management',8:'Security Operations & Monitoring',
+  9:'Vulnerability Management & Incident Response',10:'Security Governance & Policy',11:'Risk, Third-Party & Assessment',12:'Final Review & Exam Readiness'};
+const WEEKS = [
+  { d:'Domain 1', t:'General Security Concepts', c:'gen', w:'12%', l:[1,2] },
+  { d:'Domain 2', t:'Threats, Vulnerabilities, and Mitigations', c:'threat', w:'22%', l:[3,4] },
+  { d:'Domain 3', t:'Security Architecture', c:'arch', w:'18%', l:[5] },
+  { d:'Domain 4', t:'Security Operations', c:'ops', w:'28%', l:[6,7] },
+  { d:'Domain 4', t:'Security Operations', c:'ops', w:'28%', l:[8] },
+  { d:'Domain 5', t:'Security Program Management', c:'gov', w:'20%', l:[9,10] },
+  { d:'Domain 5', t:'Security Program Management', c:'gov', w:'20%', l:[11,12] },
+  { d:'Finals', t:'Final Assessments', c:'exam', w:'All domains', l:[], final:true }
+];
+let wkDone = new Set(JSON.parse(sGet('lan153-syl-weeks') || '[]'));
+const nowWeek = (() => { const n = new Date(); if (n < START || n > END) return 0; return Math.min(8, Math.floor((n - START) / 6048e5) + 1); })();
+let selWeek = nowWeek || 1;
+function renderTimeline(){
+  document.getElementById('timeline').innerHTML = WEEKS.map((w, i) => {
+    const n = i + 1;
+    return `<button class="wk" type="button" role="tab" id="wk-${n}" aria-selected="${n === selWeek}" aria-controls="weekDetail"
+      style="--wc:var(--tag-${w.c});--wbg:var(--tag-${w.c}-bg)" data-w="${n}">
+      ${n === nowWeek ? '<span class="now">Now</span>' : ''}${wkDone.has(n) ? '<span class="tick" aria-label="completed">✔</span>' : ''}
+      <div class="n">Week ${n}</div><div class="d">${w.d}</div>
+      <div class="l">${w.final ? 'Exams' : 'Lesson' + (w.l.length > 1 ? 's ' : ' ') + w.l.join('–')}</div></button>`;
+  }).join('');
+}
+function renderWeek(){
+  const w = WEEKS[selWeek - 1], el = document.getElementById('weekDetail');
+  el.style.cssText = `--wc:var(--tag-${w.c});--wbg:var(--tag-${w.c}-bg)`;
+  const links = w.final
+    ? `<a class="lesson-link" href="comptia.html"><span class="ln">🧪</span><div><b>Practice Exam</b><span>Timed, all five SY0-701 domains</span></div></a>
+       <a class="lesson-link" href="cybercerts.html"><span class="ln">📋</span><div><b>SY0-701 Exam Information</b><span>Domains, PBQs, scoring</span></div></a>`
+    : w.l.map(n => `<a class="lesson-link" href="lesson${String(n).padStart(2,'0')}.html"><span class="ln">${n}</span>
+        <div><b>${LESSONS[n].replace(/&/g,'&amp;')}</b><span>Lesson ${n} · open lesson →</span></div></a>`).join('');
+  el.innerHTML = `
+    <div class="wd-head"><div><h3>Week ${selWeek}: ${w.t}</h3>
+      <p>${w.final ? 'Final assessments for all five Security+ domains. Final exam: Friday, March 5, 2027.' : w.d + ' — ' + w.t}</p></div>
+      <span class="weight-pill">${w.final ? 'Cumulative' : 'Exam weight ' + w.w}</span></div>
+    <div class="lesson-links">${links}</div>
+    <div class="wd-foot">
+      <label class="check-label"><input type="checkbox" id="wkCheck" ${wkDone.has(selWeek) ? 'checked' : ''}> I’ve completed Week ${selWeek}</label>
+      <div class="nav-btns">
+        <button class="btn ghost" type="button" onclick="pickWeek(${selWeek - 1})" ${selWeek === 1 ? 'disabled' : ''}>← Prev</button>
+        <button class="btn" type="button" onclick="pickWeek(${selWeek + 1})" ${selWeek === 8 ? 'disabled' : ''}>Next →</button>
+      </div></div>`;
+  document.getElementById('wkCheck').addEventListener('change', e => {
+    e.target.checked ? wkDone.add(selWeek) : wkDone.delete(selWeek);
+    sSet('lan153-syl-weeks', JSON.stringify([...wkDone])); renderTimeline();
+  });
+}
+function pickWeek(n){ if (n < 1 || n > 8) return; selWeek = n; renderTimeline(); renderWeek(); }
+document.getElementById('timeline').addEventListener('click', e => { const b = e.target.closest('.wk'); if (b) pickWeek(+b.dataset.w); });
+document.getElementById('timeline').addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); pickWeek(selWeek + (e.key === 'ArrowRight' ? 1 : -1)); document.getElementById('wk-' + selWeek).focus(); }
+});
+renderTimeline(); renderWeek();
+
+/* ---------- Grading donut + calculator ---------- */
+const GRADES = [
+  { k:'labs', n:'Labs', w:30, c:'--tag-lab', note:'8 hands-on labs' },
+  { k:'act',  n:'Exercises / Activities', w:30, c:'--tag-act', note:'10 learning activities' },
+  { k:'exam', n:'Exam', w:20, c:'--tag-exam', note:'' },
+  { k:'final',n:'Final Exam', w:10, c:'--accent', note:'Fri, Mar 5' },
+  { k:'part', n:'Participation', w:10, c:'--tag-gov', note:'Attendance & engagement' }
+];
+const svg = document.getElementById('donutSvg'), R = 80, CIRC = 2 * Math.PI * R;
+let off = 0;
+svg.innerHTML = `<circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="26"/>` + GRADES.map(g => {
+  const len = g.w / 100 * CIRC, s = `<circle class="seg" data-k="${g.k}" cx="100" cy="100" r="${R}" stroke="var(${g.c})"
+    stroke-dasharray="${len - 2} ${CIRC - len + 2}" stroke-dashoffset="${-off}"><title>${g.n}: ${g.w}%</title></circle>`;
+  off += len; return s;
+}).join('');
+document.getElementById('legend').innerHTML = GRADES.map(g =>
+  `<li><button type="button" data-k="${g.k}"><span class="sw" style="background:var(${g.c})"></span>${g.n}<span class="pct">${g.w}%</span></button></li>`).join('');
+function hot(k){
+  const g = GRADES.find(x => x.k === k);
+  svg.querySelectorAll('.seg').forEach(s => { s.classList.toggle('hot', s.dataset.k === k); s.classList.toggle('dim', k && s.dataset.k !== k); });
+  document.querySelectorAll('#legend button').forEach(b => b.classList.toggle('hot', b.dataset.k === k));
+  document.getElementById('donutPct').textContent = g ? g.w + '%' : '100%';
+  document.getElementById('donutLbl').textContent = g ? g.n : 'Final Grade';
+}
+['mouseover','focusin'].forEach(ev => {
+  svg.addEventListener(ev, e => { const s = e.target.closest('.seg'); if (s) hot(s.dataset.k); });
+  document.getElementById('legend').addEventListener(ev, e => { const b = e.target.closest('button'); if (b) hot(b.dataset.k); });
+});
+['mouseleave','focusout'].forEach(ev => { svg.addEventListener(ev, () => hot(null)); document.getElementById('legend').addEventListener(ev, () => hot(null)); });
+
+document.getElementById('calcRows').innerHTML = GRADES.map(g => `
+  <div class="calc-row"><label for="r-${g.k}">${g.n}<small>${g.w}% of grade</small></label>
+  <input type="range" id="r-${g.k}" min="0" max="100" value="85" data-k="${g.k}">
+  <output id="o-${g.k}" for="r-${g.k}">85</output></div>`).join('');
+function letterFor(p){ return p >= 92 ? ['A','--tag-act'] : p >= 85 ? ['B','--tag-arch'] : p >= 77 ? ['C','--tag-gen'] : p >= 70 ? ['D','--tag-threat'] : ['F','#9e9e9e']; }
+function calc(){
+  let total = 0;
+  GRADES.forEach(g => { const v = +document.getElementById('r-' + g.k).value; document.getElementById('o-' + g.k).textContent = v; total += v * g.w / 100; });
+  const [L, col] = letterFor(total), next = {F:70, D:77, C:85, B:92}[L];
+  const le = document.getElementById('calcLetter'); le.textContent = L; le.style.background = col.startsWith('--') ? `var(${col})` : col;
+  document.getElementById('calcPct').textContent = total.toFixed(1) + '%';
+  const up = {F:'a D (passing)', D:'a C', C:'a B', B:'an A'}[L];
+  document.getElementById('calcMsg').textContent = next ? `${(next - total).toFixed(1)} points away from ${up}` : 'Top of the scale — excellent work!';
+  const idx = {F:0, D:1, C:2, B:3, A:4}[L];
+  document.querySelectorAll('#scale div').forEach((d, i) => d.classList.toggle('on', i === idx));
+}
+document.getElementById('calcRows').addEventListener('input', calc); calc();
+
+/* ---------- Policies ---------- */
+const POLICIES = [
+  { i:'📝', t:'Attendance Policy', b:'<p>Attendance is expected and required. Instructors have the authority to assign points for student attendance and participation. Excessive absence can affect your final grade.</p><div class="callout">Participation is worth <strong>10%</strong> of your final grade.</div>' },
+  { i:'⚖️', t:'Cheating / Plagiarism Policy', b:'<p>Cheating and plagiarism are not allowed in this class. Any student caught cheating or plagiarizing will be disciplined based on the severity of the offense, up to and including immediate dismissal from class, and may receive a grade of “F” in the course.</p>' },
+  { i:'⚠️', t:'Grades of ‘F’ and Withdrawal', b:'<p>A student who does not withdraw officially from a course may receive a grade of ‘F’, depending on course progress and attendance. This grade becomes part of the student’s permanent record.</p><div class="callout">The withdrawal date is listed in the General Information sheet.</div>' },
+  { i:'🧑‍⚖️', t:'Code of Student Conduct', b:'<p>Each student is responsible for adhering to the Code of Student Conduct as stated in the college catalog.</p>' },
+  { i:'🧠', t:'Cautionary Statement', b:'<p>Students with an impaired ability to concentrate may risk jeopardizing safety in the classroom for themselves, their classmates and their instructor. If your ability to concentrate is impaired, discuss this with your instructor before operating equipment or performing a laboratory procedure.</p><p>Students are responsible for reporting to their instructor any condition that would impair the ability to concentrate. Failure to notify your instructor may be a violation of the Code of Student Conduct.</p>' },
+  { i:'📖', t:'College Documentation Styles', b:'<p>MLA and APA have been adopted as the official documentation styles of the college. Your instructor will confirm which style is used for this class.</p>' },
+  { i:'🔁', t:'Make-Up & Extra Credit', b:'<p><strong>Make-up:</strong> There are no make-up assignments unless otherwise indicated by the instructor of this course.</p><p><strong>Extra credit:</strong> There are no extra credit assignments in this class.</p>' },
+  { i:'🏫', t:'Testing Center', b:'<p>Not applicable for this section.</p>' }
+];
+const pl = document.getElementById('policyList');
+pl.innerHTML = POLICIES.map((p, i) => `
+  <div class="policy"><button class="policy-btn" type="button" aria-expanded="false" aria-controls="pb-${i}" id="pbtn-${i}">
+    <span class="p-icon" aria-hidden="true">${p.i}</span><b>${p.t}</b><span class="chev" aria-hidden="true">▾</span></button>
+    <div class="policy-body" id="pb-${i}" role="region" aria-labelledby="pbtn-${i}" hidden>${p.b}</div></div>`).join('');
+pl.addEventListener('click', e => {
+  const b = e.target.closest('.policy-btn'); if (!b) return;
+  const open = b.getAttribute('aria-expanded') === 'true';
+  b.setAttribute('aria-expanded', !open); document.getElementById(b.getAttribute('aria-controls')).hidden = open;
+});
+
+/* ---------- Syllabus check quiz ---------- */
+const QUIZ = [
+  { q:'Which graded category is worth the most, tied with Exercises/Activities?', o:['Final Exam','Labs','Participation','Exam'], a:1,
+    e:'Labs and Exercises/Activities are each worth 30% of your final grade.' },
+  { q:'What is the minimum percentage needed for an A?', o:['90%','93%','92%','95%'], a:2, e:'An A is 92–100%.' },
+  { q:'What is the prerequisite for LAN-153?', o:['None','LAN-121','LAN-122 or consent of instructor','LAN-152'], a:2,
+    e:'The prerequisite is LAN-122 or consent of the instructor.' },
+  { q:'You missed an assignment deadline. What does the syllabus say about make-up work?', o:['Make-ups are allowed within one week','There are no make-ups unless the instructor indicates otherwise','You can replace it with extra credit','Make-ups cost 10% per day'], a:1,
+    e:'There are no make-up assignments unless otherwise indicated by the instructor — and there is no extra credit.' },
+  { q:'Which week covers Domain 3 — Security Architecture?', o:['Week 2','Week 3','Week 4','Week 6'], a:1,
+    e:'Week 3 covers Domain 3 (Lesson 5: Secure Architecture).' }
+];
+let qi = 0, score = 0;
+function renderQuiz(){
+  const box = document.getElementById('quizBox');
+  if (qi >= QUIZ.length) {
+    box.innerHTML = `<div class="score-big"><b>${score} / ${QUIZ.length}</b>
+      <p>${score === QUIZ.length ? '🎉 Perfect — you know your syllabus!' : 'Review the sections above and try again.'}</p>
+      <div class="quiz-foot" style="justify-content:center"><button class="btn" type="button" onclick="qi=0;score=0;renderQuiz()">Try again</button></div></div>`;
+    return;
+  }
+  const q = QUIZ[qi];
+  box.innerHTML = `<div class="quiz-top"><span>Question ${qi + 1} of ${QUIZ.length}</span><span>Score: ${score}</span></div>
+    <div class="quiz-q" id="qq">${q.q}</div>
+    <div class="opts" role="group" aria-labelledby="qq">${q.o.map((o, i) => `<button class="opt" type="button" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join('')}</div>
+    <div class="feedback" id="fb" aria-live="polite"></div>
+    <div class="quiz-foot"><button class="btn" type="button" id="qNext" disabled>${qi === QUIZ.length - 1 ? 'See results' : 'Next question →'}</button></div>`;
+  box.querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    const pick = +b.dataset.i, ok = pick === q.a; if (ok) score++;
+    box.querySelectorAll('.opt').forEach((x, i) => { x.disabled = true; if (i === q.a) x.classList.add('correct'); else if (i === pick) x.classList.add('wrong'); });
+    const fb = document.getElementById('fb'); fb.innerHTML = (ok ? '✅ <strong>Correct.</strong> ' : '❌ <strong>Not quite.</strong> ') + q.e; fb.classList.add('show');
+    const nx = document.getElementById('qNext'); nx.disabled = false; nx.focus();
+  });
+  document.getElementById('qNext').addEventListener('click', () => { qi++; renderQuiz(); });
+}
+renderQuiz();
+
+/* ---------- Scroll spy, progress, reveal, back-to-top ---------- */
+const navLinks = [...document.querySelectorAll('#secnav a')];
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+function onScroll(){
+  const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('readProgress').style.width = (h > 0 ? y / h * 100 : 0) + '%';
+  document.getElementById('toTop').classList.toggle('show', y > 600);
+  let cur = 0; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 170) cur = i; });
+  navLinks.forEach((a, i) => { a.classList.toggle('active', i === cur); if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+  const act = navLinks[cur]; if (act && act._last !== true) { navLinks.forEach(a => a._last = false); act._last = true;
+    const nav = document.getElementById('secnav'); nav.scrollTo({ left: act.offsetLeft - nav.clientWidth / 2 + act.clientWidth / 2 }); }
+}
+addEventListener('scroll', onScroll, { passive:true }); onScroll();
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold:.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+} else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+</script>
 </body>
 </html>
