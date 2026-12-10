@@ -730,16 +730,6 @@
         <p>A <strong>blockchain</strong> is an append-only ledger where each block contains the hash of the previous block. Change one old record and its hash changes, breaking every later link — so tampering is evident. An <strong>open public ledger</strong> lets anyone view and verify the chain; trust comes from many independent copies rather than a central authority. Hashing provides the integrity; blockchains do not, by themselves, provide confidentiality.</p>
         <div class="callout tip"><span class="cic" aria-hidden="true">💡</span><span><strong>On the job:</strong> when a vendor says data is "encrypted," ask three questions: which algorithm and key length, at which level (disk, database, field, transport), and where the keys live. "AES-256 full-disk with keys in a TPM" protects a stolen laptop — but not data an attacker reads through a logged-in session.</span></div>
 
-        <div class="illus">
-          <span class="ii" aria-hidden="true">🖼️</span>
-          <span class="it"><b>Illustration 1 — Symmetrical vs. Asymmetrical Encryption</b><span>Key structures, performance trade-offs, and when to use each.</span></span>
-          <span class="ib"><a class="btn-sm solid" href="Lesson02-encrypt.jpeg" target="_blank" rel="noopener">View Graphic →<span class="sr-only"> (opens in new tab)</span></a><a class="btn-sm" href="Lesson02-encrypt.jpeg" download="Lesson02-encrypt.jpeg">⇣ Download JPEG</a></span>
-        </div>
-        <div class="illus">
-          <span class="ii" aria-hidden="true">🖼️</span>
-          <span class="it"><b>Illustration 2 — Cryptographic Hashing: Ensuring Data Integrity</b><span>The essential properties of hash functions and how they protect integrity.</span></span>
-          <span class="ib"><a class="btn-sm solid" href="Lesson02-part02.png" target="_blank" rel="noopener">View Graphic →<span class="sr-only"> (opens in new tab)</span></a><a class="btn-sm" href="Lesson02-part02.png" download="Lesson02-part02.png">⇣ Download PNG</a></span>
-        </div>
       </div>
     </div>
 
@@ -863,16 +853,6 @@
           </div>
         </div>
 
-        <div class="illus">
-          <span class="ii" aria-hidden="true">🖼️</span>
-          <span class="it"><b>Illustration 3 — Digital Signatures</b><span>How asymmetric cryptography provides authentication, integrity, and non-repudiation.</span></span>
-          <span class="ib"><a class="btn-sm solid" href="Lesson02-part03.png" target="_blank" rel="noopener">View Graphic →<span class="sr-only"> (opens in new tab)</span></a><a class="btn-sm" href="Lesson02-part03.png" download="Lesson02-part03.png">⇣ Download PNG</a></span>
-        </div>
-        <div class="illus">
-          <span class="ii" aria-hidden="true">🖼️</span>
-          <span class="it"><b>Illustration 5 — Understanding X.509 Digital Certificates</b><span>How X.509 certificates bind identity to cryptographic keys.</span></span>
-          <span class="ib"><a class="btn-sm solid" href="Lesson02-part05.png" target="_blank" rel="noopener">View Graphic →<span class="sr-only"> (opens in new tab)</span></a><a class="btn-sm" href="Lesson02-part05.png" download="Lesson02-part05.png">⇣ Download PNG</a></span>
-        </div>
       </div>
     </div>
 
@@ -1002,11 +982,6 @@
         </div>
         <div class="callout examnote"><span class="cic" aria-hidden="true">🎓</span><span><strong>Know this cold — certificate troubleshooting:</strong> name not in SAN → hostname mismatch; past Not After → expired; can't reach a trusted root → missing intermediate or self-signed/untrusted CA; on a CRL or OCSP says revoked → revoked; wrong Extended Key Usage → certificate not valid for this purpose.</span></div>
 
-        <div class="illus">
-          <span class="ii" aria-hidden="true">🖼️</span>
-          <span class="it"><b>Illustration 4 — PKI Life-Cycle</b><span>The PKI ecosystem of digital trust, from key generation and CA issuance through renewal and revocation.</span></span>
-          <span class="ib"><a class="btn-sm solid" href="lesson02-part04.png" target="_blank" rel="noopener">View Graphic →<span class="sr-only"> (opens in new tab)</span></a><a class="btn-sm" href="lesson02-part04.png" download="lesson02-part04.png">⇣ Download PNG</a></span>
-        </div>
       </div>
     </div>
   </section>
